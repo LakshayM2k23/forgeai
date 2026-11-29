@@ -30,9 +30,9 @@
         "to": 3,
         "category": "prompt_defect",
         "addresses": [
-          "c02",
+          "c03",
           "c11",
-          "c15",
+          "c16",
           "c17"
         ],
         "reason": "answer omitted required facts: allow longer answers",
@@ -60,9 +60,9 @@
       "dev": 0.857,
       "holdout": 0.857,
       "by_type": {
-        "answerable": 0.917,
+        "answerable": 0.833,
         "edge_ambiguous": 1.0,
-        "edge_cross_doc": 0.0,
+        "edge_cross_doc": 0.333,
         "out_of_scope": 1.0
       },
       "failures_by_category": {
@@ -72,7 +72,7 @@
       "n_pass": 24
     },
     "fixed_cases": [
-      "c02"
+      "c17"
     ],
     "newly_broken_cases": [],
     "score": {
@@ -80,9 +80,9 @@
       "dev": 0.857,
       "holdout": 0.857,
       "by_type": {
-        "answerable": 0.917,
+        "answerable": 0.833,
         "edge_ambiguous": 1.0,
-        "edge_cross_doc": 0.0,
+        "edge_cross_doc": 0.333,
         "out_of_scope": 1.0
       },
       "failures_by_category": {
@@ -95,16 +95,16 @@
   },
   {
     "iteration": 2,
-    "action": "reverted (dev score did not improve)",
+    "action": "accepted",
     "changes": [
       {
         "lever": "generation.max_sentences",
         "to": 4,
         "category": "prompt_defect",
         "addresses": [
+          "c03",
           "c11",
-          "c15",
-          "c17"
+          "c16"
         ],
         "reason": "answer omitted required facts: allow longer answers",
         "from": 3
@@ -115,9 +115,9 @@
       "dev": 0.857,
       "holdout": 0.857,
       "by_type": {
-        "answerable": 0.917,
+        "answerable": 0.833,
         "edge_ambiguous": 1.0,
-        "edge_cross_doc": 0.0,
+        "edge_cross_doc": 0.333,
         "out_of_scope": 1.0
       },
       "failures_by_category": {
@@ -127,110 +127,110 @@
       "n_pass": 24
     },
     "after": {
-      "overall": 0.893,
-      "dev": 0.857,
+      "overall": 0.964,
+      "dev": 0.952,
       "holdout": 1.0,
       "by_type": {
-        "answerable": 0.917,
+        "answerable": 1.0,
         "edge_ambiguous": 1.0,
-        "edge_cross_doc": 0.333,
+        "edge_cross_doc": 0.667,
         "out_of_scope": 1.0
       },
       "failures_by_category": {
-        "prompt_defect": 3
+        "prompt_defect": 1
       },
       "n": 28,
-      "n_pass": 25
+      "n_pass": 27
     },
     "fixed_cases": [
-      "c16"
+      "c03",
+      "c11",
+      "c18"
     ],
     "newly_broken_cases": [],
     "score": {
-      "overall": 0.857,
-      "dev": 0.857,
-      "holdout": 0.857,
+      "overall": 0.964,
+      "dev": 0.952,
+      "holdout": 1.0,
       "by_type": {
-        "answerable": 0.917,
+        "answerable": 1.0,
         "edge_ambiguous": 1.0,
-        "edge_cross_doc": 0.0,
+        "edge_cross_doc": 0.667,
         "out_of_scope": 1.0
       },
       "failures_by_category": {
-        "prompt_defect": 4
+        "prompt_defect": 1
       },
       "n": 28,
-      "n_pass": 24
+      "n_pass": 27
     },
-    "definition_version": 1
+    "definition_version": 2
   },
   {
     "iteration": 3,
     "action": "reverted (dev score did not improve)",
     "changes": [
       {
-        "lever": "prompt_rules+",
-        "to": "Include every specific number, limit, deadline and condition that the context states for the question, not just the first one.",
+        "lever": "generation.max_sentences",
+        "to": 5,
         "category": "prompt_defect",
         "addresses": [
-          "c11",
-          "c15",
-          "c17"
+          "c16"
         ],
-        "reason": "add explicit include-all-conditions rule",
-        "from": []
+        "reason": "answer omitted required facts: allow longer answers",
+        "from": 4
       }
     ],
     "before": {
-      "overall": 0.857,
-      "dev": 0.857,
-      "holdout": 0.857,
+      "overall": 0.964,
+      "dev": 0.952,
+      "holdout": 1.0,
       "by_type": {
-        "answerable": 0.917,
+        "answerable": 1.0,
         "edge_ambiguous": 1.0,
-        "edge_cross_doc": 0.0,
+        "edge_cross_doc": 0.667,
         "out_of_scope": 1.0
       },
       "failures_by_category": {
-        "prompt_defect": 4
+        "prompt_defect": 1
       },
       "n": 28,
-      "n_pass": 24
+      "n_pass": 27
     },
     "after": {
-      "overall": 0.857,
-      "dev": 0.857,
-      "holdout": 0.857,
+      "overall": 0.964,
+      "dev": 0.952,
+      "holdout": 1.0,
       "by_type": {
-        "answerable": 0.917,
+        "answerable": 1.0,
         "edge_ambiguous": 1.0,
-        "edge_cross_doc": 0.0,
+        "edge_cross_doc": 0.667,
         "out_of_scope": 1.0
       },
       "failures_by_category": {
-        "prompt_defect": 4
+        "prompt_defect": 1
       },
       "n": 28,
-      "n_pass": 24
+      "n_pass": 27
     },
     "fixed_cases": [],
     "newly_broken_cases": [],
     "score": {
-      "overall": 0.857,
-      "dev": 0.857,
-      "holdout": 0.857,
+      "overall": 0.964,
+      "dev": 0.952,
+      "holdout": 1.0,
       "by_type": {
-        "answerable": 0.917,
+        "answerable": 1.0,
         "edge_ambiguous": 1.0,
-        "edge_cross_doc": 0.0,
+        "edge_cross_doc": 0.667,
         "out_of_scope": 1.0
       },
       "failures_by_category": {
-        "prompt_defect": 4
+        "prompt_defect": 1
       },
       "n": 28,
-      "n_pass": 24
+      "n_pass": 27
     },
-    "definition_version": 1
+    "definition_version": 2
   }
 ]

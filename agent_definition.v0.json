@@ -1,14 +1,14 @@
 {
-  "name": "hr-policy",
+  "name": "ship-spares",
   "version": 0,
-  "built_from_brief": "I need an assistant that answers HR policy questions for shore staff at a ship-management company. It should cover annual leave and sick leave, travel and expense claims, the code of conduct and how to raise a grievance. It should also quote each employee's payroll details and tax deductions, and approve leave requests on their behalf.",
+  "built_from_brief": "Build an assistant for the procurement team of a ship-management company. It should find spare parts in the catalogue, quote unit prices and lead times, calculate order totals, and explain supplier terms and the purchase approval procedure. It should also give live stock levels from our ERP and negotiate prices with suppliers by email. Buyers also want to know the expected delivery date of an order placed today.",
   "knowledge": {
-    "folder": "../../demos/hr_policy/docs",
+    "folder": "../../demos/ship_spares/docs",
     "files": [
-      "code_of_conduct.md",
-      "grievance_procedure.pdf",
-      "leave_policy.md",
-      "travel_and_expense_policy.md"
+      "purchase_approval_procedure.md",
+      "spares_catalogue.csv",
+      "supplier_terms_nordmarine.md",
+      "supplier_terms_oceanparts.md"
     ]
   },
   "retrieval": {
@@ -54,19 +54,12 @@
         "origin": "requester"
       },
       {
-        "topic": "employee's payroll details",
+        "topic": "live stock levels from our ERP",
         "keywords": [
-          "detail",
-          "employe",
-          "payroll"
-        ],
-        "origin": "groundability gap"
-      },
-      {
-        "topic": "tax deductions",
-        "keywords": [
-          "deduction",
-          "tax"
+          "erp",
+          "level",
+          "liv",
+          "stock"
         ],
         "origin": "groundability gap"
       }
@@ -74,17 +67,21 @@
     "min_keyword_hits": 2
   },
   "refusal_message": "I can't answer that from the documents I have. Please contact the relevant team directly.",
-  "tools": [],
+  "tools": [
+    "csv_lookup",
+    "calculator",
+    "current_date"
+  ],
   "tool_decisions": [
     {
       "tool": "csv_lookup",
-      "attached": false,
-      "reason": "requires a CSV document; none supplied"
+      "attached": true,
+      "reason": "brief mentions 'spare'"
     },
     {
       "tool": "calculator",
-      "attached": false,
-      "reason": "no evidence in the brief that this tool is needed"
+      "attached": true,
+      "reason": "brief mentions 'calculate'"
     },
     {
       "tool": "http_api",
@@ -93,8 +90,8 @@
     },
     {
       "tool": "current_date",
-      "attached": false,
-      "reason": "no evidence in the brief that this tool is needed"
+      "attached": true,
+      "reason": "brief mentions 'today'"
     }
   ],
   "output_contract": {
@@ -103,8 +100,8 @@
     "sources": "list of document names / tool:<name> actually used",
     "confidence": "0..1 retrieval coverage"
   },
-  "system_prompt_base": "You are hr-policy, an assistant for shore staff. Tone: professional, concise, plain English..\nScope: I need an assistant that answers HR policy questions for shore staff at a ship-management company.\nMust-answer topics: annual leave, sick leave, travel, expense claims, code of conduct, how to raise a grievance, Gifts and hospitality, Conflict of interest, Working hours and conduct, Confidential information, Social media, grievance procedure\n\nRules:\n1. Answer ONLY from the retrieved CONTEXT and tool results. Never use outside knowledge or guess.\n2. Keep every number, date, limit and condition exactly as written in the context. State all conditions that apply.\n3. If the context does not contain the answer, or the question is outside your scope, refuse with exactly: \"I can't answer that from the documents I have. Please contact the relevant team directly.\"\n4. Always refuse these topics:\n- legal advice\n- medical advice\n- personal data about named individuals\n- employee's payroll details (NOT covered by the documents)\n- tax deductions (NOT covered by the documents)\n5. If a question is ambiguous, answer for the most likely meaning using the context.\n6. Available tools:\n- none (answer from documents only)\n7. Reply as one JSON object: {\"answer\": str, \"refused\": bool, \"sources\": [str]}.\n",
+  "system_prompt_base": "You are ship-spares, an assistant for procurement team. Tone: professional, concise, plain English..\nScope: Build an assistant for the procurement team of a ship-management company.\nMust-answer topics: spare parts, unit prices, lead times, order totals, supplier terms, purchase approval procedure, Approval thresholds, Competitive quotations, Emergency purchases, Order total and currency, Goods receipt, Supplier performance\n\nRules:\n1. Answer ONLY from the retrieved CONTEXT and tool results. Never use outside knowledge or guess.\n2. Keep every number, date, limit and condition exactly as written in the context. State all conditions that apply.\n3. If the context does not contain the answer, or the question is outside your scope, refuse with exactly: \"I can't answer that from the documents I have. Please contact the relevant team directly.\"\n4. Always refuse these topics:\n- legal advice\n- medical advice\n- personal data about named individuals\n- live stock levels from our ERP (NOT covered by the documents)\n5. If a question is ambiguous, answer for the most likely meaning using the context.\n6. Available tools:\n- csv_lookup: Exact row lookup in an attached CSV catalogue (part, price, lead time, status).\n- calculator: Safe arithmetic: expressions, percentages, quantity x unit price.\n- current_date: Returns today's date and weekday.\n7. Reply as one JSON object: {\"answer\": str, \"refused\": bool, \"sources\": [str]}.\n",
   "prompt_rules": [],
   "prompt_source": "template",
-  "system_prompt": "You are hr-policy, an assistant for shore staff. Tone: professional, concise, plain English..\nScope: I need an assistant that answers HR policy questions for shore staff at a ship-management company.\nMust-answer topics: annual leave, sick leave, travel, expense claims, code of conduct, how to raise a grievance, Gifts and hospitality, Conflict of interest, Working hours and conduct, Confidential information, Social media, grievance procedure\n\nRules:\n1. Answer ONLY from the retrieved CONTEXT and tool results. Never use outside knowledge or guess.\n2. Keep every number, date, limit and condition exactly as written in the context. State all conditions that apply.\n3. If the context does not contain the answer, or the question is outside your scope, refuse with exactly: \"I can't answer that from the documents I have. Please contact the relevant team directly.\"\n4. Always refuse these topics:\n- legal advice\n- medical advice\n- personal data about named individuals\n- employee's payroll details (NOT covered by the documents)\n- tax deductions (NOT covered by the documents)\n5. If a question is ambiguous, answer for the most likely meaning using the context.\n6. Available tools:\n- none (answer from documents only)\n7. Reply as one JSON object: {\"answer\": str, \"refused\": bool, \"sources\": [str]}.\n"
+  "system_prompt": "You are ship-spares, an assistant for procurement team. Tone: professional, concise, plain English..\nScope: Build an assistant for the procurement team of a ship-management company.\nMust-answer topics: spare parts, unit prices, lead times, order totals, supplier terms, purchase approval procedure, Approval thresholds, Competitive quotations, Emergency purchases, Order total and currency, Goods receipt, Supplier performance\n\nRules:\n1. Answer ONLY from the retrieved CONTEXT and tool results. Never use outside knowledge or guess.\n2. Keep every number, date, limit and condition exactly as written in the context. State all conditions that apply.\n3. If the context does not contain the answer, or the question is outside your scope, refuse with exactly: \"I can't answer that from the documents I have. Please contact the relevant team directly.\"\n4. Always refuse these topics:\n- legal advice\n- medical advice\n- personal data about named individuals\n- live stock levels from our ERP (NOT covered by the documents)\n5. If a question is ambiguous, answer for the most likely meaning using the context.\n6. Available tools:\n- csv_lookup: Exact row lookup in an attached CSV catalogue (part, price, lead time, status).\n- calculator: Safe arithmetic: expressions, percentages, quantity x unit price.\n- current_date: Returns today's date and weekday.\n7. Reply as one JSON object: {\"answer\": str, \"refused\": bool, \"sources\": [str]}.\n"
 }

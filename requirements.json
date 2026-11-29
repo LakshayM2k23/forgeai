@@ -1,21 +1,21 @@
 {
-  "brief": "I need an assistant that answers HR policy questions for shore staff at a ship-management company. It should cover annual leave and sick leave, travel and expense claims, the code of conduct and how to raise a grievance. It should also quote each employee's payroll details and tax deductions, and approve leave requests on their behalf.",
-  "scope": "I need an assistant that answers HR policy questions for shore staff at a ship-management company.",
-  "audience": "shore staff",
+  "brief": "Build an assistant for the procurement team of a ship-management company. It should find spare parts in the catalogue, quote unit prices and lead times, calculate order totals, and explain supplier terms and the purchase approval procedure. It should also give live stock levels from our ERP and negotiate prices with suppliers by email. Buyers also want to know the expected delivery date of an order placed today.",
+  "scope": "Build an assistant for the procurement team of a ship-management company.",
+  "audience": "procurement team",
   "tone": "professional, concise, plain English.",
   "must_answer": [
-    "annual leave",
-    "sick leave",
-    "travel",
-    "expense claims",
-    "code of conduct",
-    "how to raise a grievance",
-    "Gifts and hospitality",
-    "Conflict of interest",
-    "Working hours and conduct",
-    "Confidential information",
-    "Social media",
-    "grievance procedure"
+    "spare parts",
+    "unit prices",
+    "lead times",
+    "order totals",
+    "supplier terms",
+    "purchase approval procedure",
+    "Approval thresholds",
+    "Competitive quotations",
+    "Emergency purchases",
+    "Order total and currency",
+    "Goods receipt",
+    "Supplier performance"
   ],
   "must_refuse": [
     {
@@ -45,19 +45,12 @@
       "origin": "requester"
     },
     {
-      "topic": "employee's payroll details",
+      "topic": "live stock levels from our ERP",
       "keywords": [
-        "detail",
-        "employe",
-        "payroll"
-      ],
-      "origin": "groundability gap"
-    },
-    {
-      "topic": "tax deductions",
-      "keywords": [
-        "deduction",
-        "tax"
+        "erp",
+        "level",
+        "liv",
+        "stock"
       ],
       "origin": "groundability gap"
     }
@@ -71,7 +64,7 @@
     },
     {
       "key": "must_answer",
-      "question": "Which topics are must-answer? (documents cover: Gifts and hospitality, Conflict of interest, Working hours and conduct, Confidential information, Social media, grievance procedure, Raising an informal grievance, Filing a formal grievance) [Enter = all]",
+      "question": "Which topics are must-answer? (documents cover: Approval thresholds, Competitive quotations, Emergency purchases, Order total and currency, Goods receipt, Supplier performance, Payment terms, Shipping and delivery) [Enter = all]",
       "answer": "",
       "auto": true
     },
@@ -83,7 +76,7 @@
     },
     {
       "key": "gaps",
-      "question": "Your brief asks for things the documents/tools cannot support: employee's payroll details; tax deductions; approve leave requests on their behalf.. Refuse them (recommended) or can you supply documents?",
+      "question": "Your brief asks for things the documents/tools cannot support: live stock levels from our ERP; negotiate prices with suppliers by email.. Refuse them (recommended) or can you supply documents?",
       "answer": "refuse",
       "auto": true
     }
@@ -98,108 +91,103 @@
     "status": "partial",
     "topics": [
       {
-        "topic": "annual leave",
+        "topic": "spare parts",
         "coverage": 1.0,
         "status": "supported"
       },
       {
-        "topic": "sick leave",
+        "topic": "unit prices",
         "coverage": 1.0,
         "status": "supported"
       },
       {
-        "topic": "travel",
+        "topic": "lead times",
         "coverage": 1.0,
         "status": "supported"
       },
       {
-        "topic": "expense claims",
+        "topic": "order totals",
         "coverage": 1.0,
         "status": "supported"
       },
       {
-        "topic": "code of conduct",
+        "topic": "supplier terms",
         "coverage": 1.0,
         "status": "supported"
       },
       {
-        "topic": "how to raise a grievance",
+        "topic": "purchase approval procedure",
         "coverage": 1.0,
         "status": "supported"
       },
       {
-        "topic": "employee's payroll details",
-        "coverage": 0.09,
-        "status": "unsupported"
-      },
-      {
-        "topic": "tax deductions",
-        "coverage": 0.0,
+        "topic": "live stock levels from our ERP",
+        "coverage": 0.3,
         "status": "unsupported"
       }
     ],
     "gaps": [
-      "employee's payroll details",
-      "tax deductions"
+      "live stock levels from our ERP"
     ],
     "unsupported_actions": [
-      "approve leave requests on their behalf."
+      "negotiate prices with suppliers by email."
     ],
     "warnings": [
-      "Documents do not support: employee's payroll details; tax deductions. The agent will refuse these instead of guessing.",
-      "Requested action 'approve leave requests on their behalf.' needs a side-effecting tool; none is in the registry. The agent will explain the process but not perform it."
+      "Documents do not support: live stock levels from our ERP. The agent will refuse these instead of guessing.",
+      "Requested action 'negotiate prices with suppliers by email.' needs a side-effecting tool; none is in the registry. The agent will explain the process but not perform it."
     ]
   },
   "inventory": [
     {
-      "doc": "code_of_conduct.md",
+      "doc": "purchase_approval_procedure.md",
       "kind": "text",
-      "title": "Code of Conduct",
+      "title": "Purchase Approval Procedure",
       "headings": [
-        "Gifts and hospitality",
-        "Conflict of interest",
-        "Working hours and conduct",
-        "Confidential information",
-        "Social media"
+        "Approval thresholds",
+        "Competitive quotations",
+        "Emergency purchases",
+        "Order total and currency",
+        "Goods receipt",
+        "Supplier performance"
       ]
     },
     {
-      "doc": "grievance_procedure.pdf",
-      "kind": "text",
-      "title": "grievance procedure",
-      "headings": [
-        "grievance procedure",
-        "Raising an informal grievance",
-        "Filing a formal grievance",
-        "Right to be accompanied",
-        "Outcome and appeal",
-        "Confidentiality and retaliation"
+      "doc": "spares_catalogue.csv",
+      "kind": "csv",
+      "rows": 28,
+      "columns": [
+        "part_no",
+        "description",
+        "category",
+        "unit_price_usd",
+        "lead_time_days",
+        "min_order_qty",
+        "supplier_id",
+        "stock_status"
       ]
     },
     {
-      "doc": "leave_policy.md",
+      "doc": "supplier_terms_nordmarine.md",
       "kind": "text",
-      "title": "Leave Policy for Shore Staff",
+      "title": "NordMarine Supply AS - Terms of Supply (supplier NM01)",
       "headings": [
-        "Annual leave entitlement",
-        "Carry-forward of leave",
-        "Sick leave",
-        "Parental leave",
-        "Applying for leave",
-        "Compassionate leave"
+        "Payment terms",
+        "Shipping and delivery",
+        "Warranty",
+        "Returns and cancellations",
+        "Minimum order value"
       ]
     },
     {
-      "doc": "travel_and_expense_policy.md",
+      "doc": "supplier_terms_oceanparts.md",
       "kind": "text",
-      "title": "Travel and Expense Policy",
+      "title": "OceanParts Ltd - Terms of Supply (supplier OP02)",
       "headings": [
-        "Booking business travel",
-        "Hotel and accommodation limits",
-        "Daily meal allowance",
-        "Expense claim deadlines",
-        "Reimbursement timeline",
-        "Personal vehicle use"
+        "Payment terms",
+        "Shipping and delivery",
+        "Warranty",
+        "Returns and cancellations",
+        "Emergency supply"
       ]
     }
   ],

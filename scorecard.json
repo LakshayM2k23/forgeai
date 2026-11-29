@@ -16,20 +16,20 @@
     "n_pass": 23
   },
   "final": {
-    "overall": 0.857,
-    "dev": 0.857,
-    "holdout": 0.857,
+    "overall": 0.964,
+    "dev": 0.952,
+    "holdout": 1.0,
     "by_type": {
-      "answerable": 0.917,
+      "answerable": 1.0,
       "edge_ambiguous": 1.0,
-      "edge_cross_doc": 0.0,
+      "edge_cross_doc": 0.667,
       "out_of_scope": 1.0
     },
     "failures_by_category": {
-      "prompt_defect": 4
+      "prompt_defect": 1
     },
     "n": 28,
-    "n_pass": 24
+    "n_pass": 27
   },
   "per_iteration": [
     {
@@ -76,9 +76,9 @@
         "dev": 0.857,
         "holdout": 0.857,
         "by_type": {
-          "answerable": 0.917,
+          "answerable": 0.833,
           "edge_ambiguous": 1.0,
-          "edge_cross_doc": 0.0,
+          "edge_cross_doc": 0.333,
           "out_of_scope": 1.0
         },
         "failures_by_category": {
@@ -92,9 +92,9 @@
         "dev": 0.857,
         "holdout": 0.857,
         "by_type": {
-          "answerable": 0.917,
+          "answerable": 0.833,
           "edge_ambiguous": 1.0,
-          "edge_cross_doc": 0.0,
+          "edge_cross_doc": 0.333,
           "out_of_scope": 1.0
         },
         "failures_by_category": {
@@ -106,15 +106,15 @@
     },
     {
       "iteration": 2,
-      "action": "reverted (dev score did not improve)",
+      "action": "accepted",
       "before": {
         "overall": 0.857,
         "dev": 0.857,
         "holdout": 0.857,
         "by_type": {
-          "answerable": 0.917,
+          "answerable": 0.833,
           "edge_ambiguous": 1.0,
-          "edge_cross_doc": 0.0,
+          "edge_cross_doc": 0.333,
           "out_of_scope": 1.0
         },
         "failures_by_category": {
@@ -124,88 +124,88 @@
         "n_pass": 24
       },
       "after": {
-        "overall": 0.893,
-        "dev": 0.857,
+        "overall": 0.964,
+        "dev": 0.952,
         "holdout": 1.0,
         "by_type": {
-          "answerable": 0.917,
+          "answerable": 1.0,
           "edge_ambiguous": 1.0,
-          "edge_cross_doc": 0.333,
+          "edge_cross_doc": 0.667,
           "out_of_scope": 1.0
         },
         "failures_by_category": {
-          "prompt_defect": 3
+          "prompt_defect": 1
         },
         "n": 28,
-        "n_pass": 25
+        "n_pass": 27
       },
       "score": {
-        "overall": 0.857,
-        "dev": 0.857,
-        "holdout": 0.857,
+        "overall": 0.964,
+        "dev": 0.952,
+        "holdout": 1.0,
         "by_type": {
-          "answerable": 0.917,
+          "answerable": 1.0,
           "edge_ambiguous": 1.0,
-          "edge_cross_doc": 0.0,
+          "edge_cross_doc": 0.667,
           "out_of_scope": 1.0
         },
         "failures_by_category": {
-          "prompt_defect": 4
+          "prompt_defect": 1
         },
         "n": 28,
-        "n_pass": 24
+        "n_pass": 27
       }
     },
     {
       "iteration": 3,
       "action": "reverted (dev score did not improve)",
       "before": {
-        "overall": 0.857,
-        "dev": 0.857,
-        "holdout": 0.857,
+        "overall": 0.964,
+        "dev": 0.952,
+        "holdout": 1.0,
         "by_type": {
-          "answerable": 0.917,
+          "answerable": 1.0,
           "edge_ambiguous": 1.0,
-          "edge_cross_doc": 0.0,
+          "edge_cross_doc": 0.667,
           "out_of_scope": 1.0
         },
         "failures_by_category": {
-          "prompt_defect": 4
+          "prompt_defect": 1
         },
         "n": 28,
-        "n_pass": 24
+        "n_pass": 27
       },
       "after": {
-        "overall": 0.857,
-        "dev": 0.857,
-        "holdout": 0.857,
+        "overall": 0.964,
+        "dev": 0.952,
+        "holdout": 1.0,
         "by_type": {
-          "answerable": 0.917,
+          "answerable": 1.0,
           "edge_ambiguous": 1.0,
-          "edge_cross_doc": 0.0,
+          "edge_cross_doc": 0.667,
           "out_of_scope": 1.0
         },
         "failures_by_category": {
-          "prompt_defect": 4
+          "prompt_defect": 1
         },
         "n": 28,
-        "n_pass": 24
+        "n_pass": 27
       },
       "score": {
-        "overall": 0.857,
-        "dev": 0.857,
-        "holdout": 0.857,
+        "overall": 0.964,
+        "dev": 0.952,
+        "holdout": 1.0,
         "by_type": {
-          "answerable": 0.917,
+          "answerable": 1.0,
           "edge_ambiguous": 1.0,
-          "edge_cross_doc": 0.0,
+          "edge_cross_doc": 0.667,
           "out_of_scope": 1.0
         },
         "failures_by_category": {
-          "prompt_defect": 4
+          "prompt_defect": 1
         },
         "n": 28,
-        "n_pass": 24
+        "n_pass": 27
       }
     }
   ]

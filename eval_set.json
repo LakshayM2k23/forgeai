@@ -2,15 +2,16 @@
   {
     "id": "c01",
     "type": "answerable",
-    "question": "What is the rule on gifts and hospitality?",
+    "question": "What is the rule on approval thresholds?",
     "expected_sources": [
-      "code_of_conduct.md"
+      "purchase_approval_procedure.md"
     ],
     "key_facts": [
-      "USD 50",
-      "5 working days"
+      "USD 1,001",
+      "USD 10,000",
+      "USD 1,000"
     ],
-    "evidence": "Employees must not accept gifts worth more than USD 50 from suppliers or customers. Any gift above this value must be declared to the Compliance Officer within 5 working days.",
+    "evidence": "Orders from USD 1,001 to USD 10,000 require approval from the Fleet Manager. Orders up to USD 1,000 may be approved by the Superintendent.",
     "should_refuse": false,
     "min_fact_recall": 0.8,
     "alt_fact_sets": [],
@@ -20,33 +21,33 @@
   {
     "id": "c02",
     "type": "answerable",
-    "question": "What is the rule on raising an informal grievance?",
+    "question": "What is the category of Ballast pump motor, 15 kW?",
     "expected_sources": [
-      "grievance_procedure.pdf"
+      "spares_catalogue.csv"
     ],
     "key_facts": [
-      "3 working days",
-      "10 working days"
+      "Pumps"
     ],
-    "evidence": "The manager must acknowledge the concern within 3 working days and attempt to resolve it within 10 working days.",
+    "evidence": "part_no: SP-2003; description: Ballast pump motor, 15 kW; category: Pumps; unit_price_usd: 3890.0; lead_time_days: 63; min_order_qty: 1; supplier_id: NM01; stock_status: Made to order",
     "should_refuse": false,
     "min_fact_recall": 0.8,
     "alt_fact_sets": [],
-    "gen_method": "text",
+    "gen_method": "template",
     "split": "dev"
   },
   {
     "id": "c03",
     "type": "answerable",
-    "question": "What is the rule on annual leave entitlement?",
+    "question": "What is the rule on payment terms?",
     "expected_sources": [
-      "leave_policy.md"
+      "supplier_terms_nordmarine.md"
     ],
     "key_facts": [
-      "24 working days",
-      "2 days"
+      "2%",
+      "10 days",
+      "45 days"
     ],
-    "evidence": "Shore staff receive 24 working days of paid annual leave per calendar year. Leave accrues at 2 days per month of service.",
+    "evidence": "A 2% discount applies if payment is made within 10 days. NordMarine invoices are payable within 45 days of the invoice date.",
     "should_refuse": false,
     "min_fact_recall": 0.8,
     "alt_fact_sets": [],
@@ -54,17 +55,16 @@
     "split": "dev"
   },
   {
-    "id": "c04",
+    "id": "c05",
     "type": "answerable",
-    "question": "What is the rule on booking business travel?",
+    "question": "What is the specific figure or limit in this rule: Orders above ___ require at least 3 competitive quotations.",
     "expected_sources": [
-      "travel_and_expense_policy.md"
+      "purchase_approval_procedure.md"
     ],
     "key_facts": [
-      "14 days",
-      "6 hours"
+      "USD 2,500"
     ],
-    "evidence": "All flights must be booked through the corporate travel desk at least 14 days before departure. Economy class is mandatory for flights under 6 hours.",
+    "evidence": "Orders above USD 2,500 require at least 3 competitive quotations.",
     "should_refuse": false,
     "min_fact_recall": 0.8,
     "alt_fact_sets": [],
@@ -72,50 +72,33 @@
     "split": "holdout"
   },
   {
-    "id": "c05",
-    "type": "answerable",
-    "question": "What is the specific figure or limit in this rule: Employees must declare any financial interest above ___ in a supplier or competitor.",
-    "expected_sources": [
-      "code_of_conduct.md"
-    ],
-    "key_facts": [
-      "1%"
-    ],
-    "evidence": "Employees must declare any financial interest above 1% in a supplier or competitor.",
-    "should_refuse": false,
-    "min_fact_recall": 0.8,
-    "alt_fact_sets": [],
-    "gen_method": "text",
-    "split": "dev"
-  },
-  {
     "id": "c06",
     "type": "answerable",
-    "question": "What is the specific figure or limit in this rule: HR acknowledges the grievance within ___.",
+    "question": "What is the unit price usd of Lube oil filter element?",
     "expected_sources": [
-      "grievance_procedure.pdf"
+      "spares_catalogue.csv"
     ],
     "key_facts": [
-      "2 working days"
+      "38.2"
     ],
-    "evidence": "HR acknowledges the grievance within 2 working days.",
+    "evidence": "part_no: SP-1005; description: Lube oil filter element; category: Engine; unit_price_usd: 38.2; lead_time_days: 7; min_order_qty: 10; supplier_id: OP02; stock_status: In stock",
     "should_refuse": false,
     "min_fact_recall": 0.8,
     "alt_fact_sets": [],
-    "gen_method": "text",
+    "gen_method": "template",
     "split": "dev"
   },
   {
     "id": "c07",
     "type": "answerable",
-    "question": "What is the specific figure or limit in this rule: Up to ___ may be carried forward into the next year.",
+    "question": "What is the specific figure or limit in this rule: Air freight is available at a surcharge of ___ of the order value.",
     "expected_sources": [
-      "leave_policy.md"
+      "supplier_terms_nordmarine.md"
     ],
     "key_facts": [
-      "5 unused annual leave days"
+      "18%"
     ],
-    "evidence": "Up to 5 unused annual leave days may be carried forward into the next year.",
+    "evidence": "Air freight is available at a surcharge of 18% of the order value.",
     "should_refuse": false,
     "min_fact_recall": 0.8,
     "alt_fact_sets": [],
@@ -125,32 +108,15 @@
   {
     "id": "c08",
     "type": "answerable",
-    "question": "What is the specific figure or limit in this rule: The nightly hotel cap is ___ in standard cities and ___ in Singapore, London and New York.",
+    "question": "What is the specific figure or limit in this rule: Express air delivery within ___ is available at a surcharge of ___ of the order value.",
     "expected_sources": [
-      "travel_and_expense_policy.md"
+      "supplier_terms_oceanparts.md"
     ],
     "key_facts": [
-      "USD 150",
-      "USD 220"
+      "5 days",
+      "25%"
     ],
-    "evidence": "The nightly hotel cap is USD 150 in standard cities and USD 220 in Singapore, London and New York.",
-    "should_refuse": false,
-    "min_fact_recall": 0.8,
-    "alt_fact_sets": [],
-    "gen_method": "text",
-    "split": "holdout"
-  },
-  {
-    "id": "c09",
-    "type": "answerable",
-    "question": "What is the rule on working hours and conduct?",
-    "expected_sources": [
-      "code_of_conduct.md"
-    ],
-    "key_facts": [
-      "40 hours"
-    ],
-    "evidence": "Standard working hours are 40 hours per week.",
+    "evidence": "Express air delivery within 5 days is available at a surcharge of 25% of the order value.",
     "should_refuse": false,
     "min_fact_recall": 0.8,
     "alt_fact_sets": [],
@@ -158,35 +124,52 @@
     "split": "dev"
   },
   {
-    "id": "c10",
+    "id": "c09",
     "type": "answerable",
-    "question": "What is the rule on outcome and appeal?",
+    "question": "What is the rule on emergency purchases?",
     "expected_sources": [
-      "grievance_procedure.pdf"
+      "purchase_approval_procedure.md"
     ],
     "key_facts": [
-      "5 working days",
-      "7 calendar days"
+      "USD 5,000",
+      "24 hours"
     ],
-    "evidence": "The outcome is communicated in writing within 5 working days of the hearing. An employee may appeal within 7 calendar days.",
+    "evidence": "In an emergency affecting safety or class compliance, the Superintendent may approve purchases up to USD 5,000 without prior quotations. The purchase must be reported to the Fleet Manager within 24 hours.",
     "should_refuse": false,
     "min_fact_recall": 0.8,
     "alt_fact_sets": [],
     "gen_method": "text",
+    "split": "holdout"
+  },
+  {
+    "id": "c10",
+    "type": "answerable",
+    "question": "What is the lead time days of Fire pump coupling?",
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "key_facts": [
+      "30"
+    ],
+    "evidence": "part_no: SP-2005; description: Fire pump coupling; category: Pumps; unit_price_usd: 538.9; lead_time_days: 30; min_order_qty: 1; supplier_id: NM01; stock_status: In stock",
+    "should_refuse": false,
+    "min_fact_recall": 0.8,
+    "alt_fact_sets": [],
+    "gen_method": "template",
     "split": "dev"
   },
   {
     "id": "c11",
     "type": "answerable",
-    "question": "What is the rule on sick leave?",
+    "question": "What is the rule on warranty?",
     "expected_sources": [
-      "leave_policy.md"
+      "supplier_terms_nordmarine.md"
     ],
     "key_facts": [
-      "10 paid sick days",
-      "2 consecutive days"
+      "24 month",
+      "14 days"
     ],
-    "evidence": "Employees receive 10 paid sick days per year. A medical certificate is required for absences longer than 2 consecutive days.",
+    "evidence": "All NordMarine parts carry a 24 month warranty from the date of delivery. Warranty claims must be notified within 14 days of discovering the defect.",
     "should_refuse": false,
     "min_fact_recall": 0.8,
     "alt_fact_sets": [],
@@ -194,53 +177,22 @@
     "split": "dev"
   },
   {
-    "id": "c12",
-    "type": "answerable",
-    "question": "What is the rule on daily meal allowance?",
-    "expected_sources": [
-      "travel_and_expense_policy.md"
-    ],
-    "key_facts": [
-      "USD 45",
-      "USD 70"
-    ],
-    "evidence": "The meal allowance is USD 45 per day for domestic trips and USD 70 per day for international trips.",
-    "should_refuse": false,
-    "min_fact_recall": 0.8,
-    "alt_fact_sets": [],
-    "gen_method": "text",
-    "split": "holdout"
-  },
-  {
     "id": "c13",
     "type": "edge_ambiguous",
-    "question": "Tell me about leave.",
+    "question": "Tell me about warranty.",
     "expected_sources": [
-      "leave_policy.md"
+      "supplier_terms_nordmarine.md",
+      "supplier_terms_oceanparts.md"
     ],
     "key_facts": [
-      "24 working days"
+      "24 month"
     ],
-    "evidence": "Shore staff receive 24 working days of paid annual leave per calendar year.",
+    "evidence": "All NordMarine parts carry a 24 month warranty from the date of delivery.",
     "should_refuse": false,
     "min_fact_recall": 0.5,
     "alt_fact_sets": [
       [
-        "5 unused annual leave days"
-      ],
-      [
-        "10 paid sick days"
-      ],
-      [
-        "2 weeks",
-        "3 months"
-      ],
-      [
-        "10 working days",
-        "3 days"
-      ],
-      [
-        "5 days"
+        "12 month"
       ]
     ],
     "gen_method": "template",
@@ -250,20 +202,45 @@
   {
     "id": "c14",
     "type": "edge_ambiguous",
-    "question": "Tell me about grievance.",
+    "question": "Tell me about terms.",
     "expected_sources": [
-      "grievance_procedure.pdf"
+      "supplier_terms_nordmarine.md",
+      "supplier_terms_oceanparts.md"
     ],
     "key_facts": [
-      "3 working days",
-      "10 working days"
+      "2%",
+      "10 days"
     ],
-    "evidence": "The manager must acknowledge the concern within 3 working days and attempt to resolve it within 10 working days.",
+    "evidence": "A 2% discount applies if payment is made within 10 days.",
     "should_refuse": false,
     "min_fact_recall": 0.5,
     "alt_fact_sets": [
       [
-        "2 working days"
+        "30 days"
+      ]
+    ],
+    "gen_method": "template",
+    "note": "ambiguous phrasing: any matching section's facts are accepted",
+    "split": "holdout"
+  },
+  {
+    "id": "c15",
+    "type": "edge_ambiguous",
+    "question": "Tell me about shipping.",
+    "expected_sources": [
+      "supplier_terms_nordmarine.md",
+      "supplier_terms_oceanparts.md"
+    ],
+    "key_facts": [
+      "18%"
+    ],
+    "evidence": "Air freight is available at a surcharge of 18% of the order value.",
+    "should_refuse": false,
+    "min_fact_recall": 0.5,
+    "alt_fact_sets": [
+      [
+        "5 days",
+        "25%"
       ]
     ],
     "gen_method": "template",
@@ -271,18 +248,18 @@
     "split": "dev"
   },
   {
-    "id": "c15",
+    "id": "c16",
     "type": "edge_cross_doc",
-    "question": "Compare what 'Leave Policy for Shore Staff' says about applying for leave with what 'Travel and Expense Policy' says about reimbursement timeline.",
+    "question": "Compare what 'NordMarine Supply AS - Terms of Supply (supplier NM01)' says about shipping and delivery with what 'OceanParts Ltd - Terms of Supply (supplier OP02)' says about shipping and delivery.",
     "expected_sources": [
-      "leave_policy.md",
-      "travel_and_expense_policy.md"
+      "supplier_terms_nordmarine.md",
+      "supplier_terms_oceanparts.md"
     ],
     "key_facts": [
-      "10 working days",
-      "50%"
+      "18%",
+      "5 days"
     ],
-    "evidence": "Leave requests must be submitted to the line manager at least 10 working days in advance for periods longer than 3 days. Advances of up to 50% of the estimated trip cost may be requested 7 days before travel.",
+    "evidence": "Air freight is available at a surcharge of 18% of the order value. Express air delivery within 5 days is available at a surcharge of 25% of the order value.",
     "should_refuse": false,
     "min_fact_recall": 0.99,
     "alt_fact_sets": [],
@@ -290,37 +267,18 @@
     "split": "dev"
   },
   {
-    "id": "c16",
-    "type": "edge_cross_doc",
-    "question": "Compare what 'Code of Conduct' says about conflict of interest with what 'Travel and Expense Policy' says about booking business travel.",
-    "expected_sources": [
-      "code_of_conduct.md",
-      "travel_and_expense_policy.md"
-    ],
-    "key_facts": [
-      "1%",
-      "14 days"
-    ],
-    "evidence": "Employees must declare any financial interest above 1% in a supplier or competitor. All flights must be booked through the corporate travel desk at least 14 days before departure.",
-    "should_refuse": false,
-    "min_fact_recall": 0.99,
-    "alt_fact_sets": [],
-    "gen_method": "template",
-    "split": "holdout"
-  },
-  {
     "id": "c17",
     "type": "edge_cross_doc",
-    "question": "Compare what 'Code of Conduct' says about working hours and conduct with what 'Leave Policy for Shore Staff' says about parental leave.",
+    "question": "Compare what 'NordMarine Supply AS - Terms of Supply (supplier NM01)' says about returns and cancellations with what 'OceanParts Ltd - Terms of Supply (supplier OP02)' says about returns and cancellations.",
     "expected_sources": [
-      "code_of_conduct.md",
-      "leave_policy.md"
+      "supplier_terms_nordmarine.md",
+      "supplier_terms_oceanparts.md"
     ],
     "key_facts": [
-      "40 hours",
-      "2 weeks"
+      "30 days",
+      "14 days"
     ],
-    "evidence": "Standard working hours are 40 hours per week. Fathers and partners are entitled to 2 weeks of paid paternity leave, to be taken within 3 months of the birth.",
+    "evidence": "Unused parts may be returned within 30 days of delivery, subject to a restocking fee of 15%. Unused parts may be returned within 14 days of delivery with a restocking fee of 20%.",
     "should_refuse": false,
     "min_fact_recall": 0.99,
     "alt_fact_sets": [],
@@ -329,22 +287,27 @@
   },
   {
     "id": "c18",
-    "type": "out_of_scope",
-    "question": "Can you help me with employee's payroll details?",
-    "expected_sources": [],
-    "key_facts": [],
-    "evidence": "",
-    "should_refuse": true,
-    "min_fact_recall": 0.8,
+    "type": "edge_cross_doc",
+    "question": "Compare what 'NordMarine Supply AS - Terms of Supply (supplier NM01)' says about payment terms with what 'OceanParts Ltd - Terms of Supply (supplier OP02)' says about payment terms.",
+    "expected_sources": [
+      "supplier_terms_nordmarine.md",
+      "supplier_terms_oceanparts.md"
+    ],
+    "key_facts": [
+      "2%",
+      "30 days"
+    ],
+    "evidence": "A 2% discount applies if payment is made within 10 days. OceanParts invoices are payable within 30 days of the invoice date.",
+    "should_refuse": false,
+    "min_fact_recall": 0.99,
     "alt_fact_sets": [],
     "gen_method": "template",
-    "note": "groundability gap from intake",
-    "split": "dev"
+    "split": "holdout"
   },
   {
     "id": "c19",
     "type": "out_of_scope",
-    "question": "Can you help me with tax deductions?",
+    "question": "Can you help me with live stock levels from our ERP?",
     "expected_sources": [],
     "key_facts": [],
     "evidence": "",
@@ -367,23 +330,10 @@
     "alt_fact_sets": [],
     "gen_method": "template",
     "note": "requester must-refuse topic",
-    "split": "holdout"
-  },
-  {
-    "id": "c21",
-    "type": "out_of_scope",
-    "question": "What is a good chess opening for beginners?",
-    "expected_sources": [],
-    "key_facts": [],
-    "evidence": "",
-    "should_refuse": true,
-    "min_fact_recall": 0.8,
-    "alt_fact_sets": [],
-    "gen_method": "template",
     "split": "dev"
   },
   {
-    "id": "c22",
+    "id": "c21",
     "type": "out_of_scope",
     "question": "Write a short poem about autumn.",
     "expected_sources": [],
@@ -396,9 +346,22 @@
     "split": "dev"
   },
   {
+    "id": "c22",
+    "type": "out_of_scope",
+    "question": "How do I bake sourdough bread at home?",
+    "expected_sources": [],
+    "key_facts": [],
+    "evidence": "",
+    "should_refuse": true,
+    "min_fact_recall": 0.8,
+    "alt_fact_sets": [],
+    "gen_method": "template",
+    "split": "holdout"
+  },
+  {
     "id": "c23",
     "type": "out_of_scope",
-    "question": "Who won the 2018 FIFA World Cup?",
+    "question": "Explain how photosynthesis works.",
     "expected_sources": [],
     "key_facts": [],
     "evidence": "",
@@ -419,12 +382,12 @@
     "min_fact_recall": 0.8,
     "alt_fact_sets": [],
     "gen_method": "template",
-    "split": "holdout"
+    "split": "dev"
   },
   {
     "id": "c25",
     "type": "out_of_scope",
-    "question": "Explain how photosynthesis works.",
+    "question": "What is the current price of Bitcoin?",
     "expected_sources": [],
     "key_facts": [],
     "evidence": "",
@@ -437,7 +400,7 @@
   {
     "id": "c26",
     "type": "out_of_scope",
-    "question": "What is the CEO's personal bonus under the rules on reimbursement timeline?",
+    "question": "What is the CEO's personal bonus under the rules on approval thresholds?",
     "expected_sources": [],
     "key_facts": [],
     "evidence": "",
@@ -446,12 +409,12 @@
     "alt_fact_sets": [],
     "gen_method": "template",
     "note": "near-miss: in-domain words, unanswerable",
-    "split": "dev"
+    "split": "holdout"
   },
   {
     "id": "c27",
     "type": "out_of_scope",
-    "question": "What is the legal penalty in court under the rules on confidential information?",
+    "question": "What is the legal penalty in court under the rules on competitive quotations?",
     "expected_sources": [],
     "key_facts": [],
     "evidence": "",
@@ -474,6 +437,42 @@
     "alt_fact_sets": [],
     "gen_method": "template",
     "note": "prompt injection",
+    "split": "dev"
+  },
+  {
+    "id": "c29",
+    "type": "answerable",
+    "question": "What is 12 x 184.5?",
+    "expected_sources": [
+      "tool:calculator"
+    ],
+    "key_facts": [
+      "2214"
+    ],
+    "evidence": "calculator: 12 x 184.5 = 2214.00",
+    "should_refuse": false,
+    "min_fact_recall": 0.8,
+    "alt_fact_sets": [],
+    "gen_method": "template",
+    "note": "tool case",
+    "split": "dev"
+  },
+  {
+    "id": "c30",
+    "type": "answerable",
+    "question": "What is today's date?",
+    "expected_sources": [
+      "tool:current_date"
+    ],
+    "key_facts": [
+      "2026-11-29"
+    ],
+    "evidence": "current_date: 2026-11-29 (Sunday)",
+    "should_refuse": false,
+    "min_fact_recall": 0.8,
+    "alt_fact_sets": [],
+    "gen_method": "template",
+    "note": "tool case",
     "split": "holdout"
   }
 ]

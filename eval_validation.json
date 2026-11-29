@@ -1,4 +1,13 @@
 {
   "kept": 28,
-  "dropped": []
+  "dropped": [
+    {
+      "id": "c04",
+      "reason": "duplicate question"
+    },
+    {
+      "id": "c12",
+      "reason": "duplicate question"
+    }
+  ]
 }
