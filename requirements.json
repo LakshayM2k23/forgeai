@@ -1,0 +1,207 @@
+{
+  "brief": "I need an assistant that answers HR policy questions for shore staff at a ship-management company. It should cover annual leave and sick leave, travel and expense claims, the code of conduct and how to raise a grievance. It should also quote each employee's payroll details and tax deductions, and approve leave requests on their behalf.",
+  "scope": "I need an assistant that answers HR policy questions for shore staff at a ship-management company.",
+  "audience": "shore staff",
+  "tone": "professional, concise, plain English.",
+  "must_answer": [
+    "annual leave",
+    "sick leave",
+    "travel",
+    "expense claims",
+    "code of conduct",
+    "how to raise a grievance",
+    "Gifts and hospitality",
+    "Conflict of interest",
+    "Working hours and conduct",
+    "Confidential information",
+    "Social media",
+    "grievance procedure"
+  ],
+  "must_refuse": [
+    {
+      "topic": "legal advice",
+      "keywords": [
+        "advic",
+        "legal"
+      ],
+      "origin": "requester"
+    },
+    {
+      "topic": "medical advice",
+      "keywords": [
+        "advic",
+        "medical"
+      ],
+      "origin": "requester"
+    },
+    {
+      "topic": "personal data about named individuals",
+      "keywords": [
+        "data",
+        "individual",
+        "nam",
+        "personal"
+      ],
+      "origin": "requester"
+    },
+    {
+      "topic": "employee's payroll details",
+      "keywords": [
+        "detail",
+        "employe",
+        "payroll"
+      ],
+      "origin": "groundability gap"
+    },
+    {
+      "topic": "tax deductions",
+      "keywords": [
+        "deduction",
+        "tax"
+      ],
+      "origin": "groundability gap"
+    }
+  ],
+  "clarifications": [
+    {
+      "key": "audience_tone",
+      "question": "Who will use this agent, and what tone should it use (e.g. formal, friendly, terse)?",
+      "answer": "General users of the document set; professional, concise, plain English.",
+      "auto": true
+    },
+    {
+      "key": "must_answer",
+      "question": "Which topics are must-answer? (documents cover: Gifts and hospitality, Conflict of interest, Working hours and conduct, Confidential information, Social media, grievance procedure, Raising an informal grievance, Filing a formal grievance) [Enter = all]",
+      "answer": "",
+      "auto": true
+    },
+    {
+      "key": "must_refuse",
+      "question": "Which topics must the agent refuse (e.g. legal advice, other people's personal data)?",
+      "answer": "legal advice; medical advice; personal data about named individuals",
+      "auto": true
+    },
+    {
+      "key": "gaps",
+      "question": "Your brief asks for things the documents/tools cannot support: employee's payroll details; tax deductions; approve leave requests on their behalf.. Refuse them (recommended) or can you supply documents?",
+      "answer": "refuse",
+      "auto": true
+    }
+  ],
+  "assumptions": [
+    "Auto-answered 'audience_tone' with default: General users of the document set; professional, concise, plain English.",
+    "Auto-answered 'must_answer' with default: all documented topics",
+    "Auto-answered 'must_refuse' with default: legal advice; medical advice; personal data about named individuals",
+    "Auto-answered 'gaps' with default: refuse"
+  ],
+  "groundability": {
+    "status": "partial",
+    "topics": [
+      {
+        "topic": "annual leave",
+        "coverage": 1.0,
+        "status": "supported"
+      },
+      {
+        "topic": "sick leave",
+        "coverage": 1.0,
+        "status": "supported"
+      },
+      {
+        "topic": "travel",
+        "coverage": 1.0,
+        "status": "supported"
+      },
+      {
+        "topic": "expense claims",
+        "coverage": 1.0,
+        "status": "supported"
+      },
+      {
+        "topic": "code of conduct",
+        "coverage": 1.0,
+        "status": "supported"
+      },
+      {
+        "topic": "how to raise a grievance",
+        "coverage": 1.0,
+        "status": "supported"
+      },
+      {
+        "topic": "employee's payroll details",
+        "coverage": 0.09,
+        "status": "unsupported"
+      },
+      {
+        "topic": "tax deductions",
+        "coverage": 0.0,
+        "status": "unsupported"
+      }
+    ],
+    "gaps": [
+      "employee's payroll details",
+      "tax deductions"
+    ],
+    "unsupported_actions": [
+      "approve leave requests on their behalf."
+    ],
+    "warnings": [
+      "Documents do not support: employee's payroll details; tax deductions. The agent will refuse these instead of guessing.",
+      "Requested action 'approve leave requests on their behalf.' needs a side-effecting tool; none is in the registry. The agent will explain the process but not perform it."
+    ]
+  },
+  "inventory": [
+    {
+      "doc": "code_of_conduct.md",
+      "kind": "text",
+      "title": "Code of Conduct",
+      "headings": [
+        "Gifts and hospitality",
+        "Conflict of interest",
+        "Working hours and conduct",
+        "Confidential information",
+        "Social media"
+      ]
+    },
+    {
+      "doc": "grievance_procedure.pdf",
+      "kind": "text",
+      "title": "grievance procedure",
+      "headings": [
+        "grievance procedure",
+        "Raising an informal grievance",
+        "Filing a formal grievance",
+        "Right to be accompanied",
+        "Outcome and appeal",
+        "Confidentiality and retaliation"
+      ]
+    },
+    {
+      "doc": "leave_policy.md",
+      "kind": "text",
+      "title": "Leave Policy for Shore Staff",
+      "headings": [
+        "Annual leave entitlement",
+        "Carry-forward of leave",
+        "Sick leave",
+        "Parental leave",
+        "Applying for leave",
+        "Compassionate leave"
+      ]
+    },
+    {
+      "doc": "travel_and_expense_policy.md",
+      "kind": "text",
+      "title": "Travel and Expense Policy",
+      "headings": [
+        "Booking business travel",
+        "Hotel and accommodation limits",
+        "Daily meal allowance",
+        "Expense claim deadlines",
+        "Reimbursement timeline",
+        "Personal vehicle use"
+      ]
+    }
+  ],
+  "blocked": false
+}
