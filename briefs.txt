@@ -1,0 +1,3 @@
+HR: I need an assistant that answers HR policy questions for shore staff at a ship-management company. It should cover annual leave and sick leave, travel and expense claims, the code of conduct and how to raise a grievance. It should also quote each employee's payroll details and tax deductions, and approve leave requests on their behalf.
+
+SHIP SPARES: Build an assistant for the procurement team of a ship-management company. It should find spare parts in the catalogue, quote unit prices and lead times, calculate order totals, and explain supplier terms and the purchase approval procedure. It should also give live stock levels from our ERP and negotiate prices with suppliers by email. Buyers also want to know the expected delivery date of an order placed today.
