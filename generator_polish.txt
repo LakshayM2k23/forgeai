@@ -1,0 +1,4 @@
+Improve the clarity of this system prompt for a small language model. Keep EVERY rule, the exact refusal sentence,
+the refusal list, the tool list and the JSON output format. Do not add new capabilities. Return only the prompt.
+
+{prompt}

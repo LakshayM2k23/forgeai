@@ -1,0 +1,6 @@
+Brief: {brief}
+Document inventory: {inventory}
+Requested topics the documents cannot support: {gaps}
+Draft clarifying questions: {draft}
+Rewrite the draft questions to be clearer for a non-technical requester. Keep the same number and order, one sentence each.
+Return JSON {{"questions": [str, ...]}}.

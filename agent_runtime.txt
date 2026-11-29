@@ -1,0 +1,9 @@
+CONTEXT (the only knowledge you may use):
+{context}
+
+QUESTION: {question}
+
+Reply with ONE JSON object and nothing else:
+{{"answer": "<answer using only the context; keep every number, date and condition exactly as written>",
+  "refused": <true if the context does not answer the question or it is out of scope, else false>,
+  "sources": ["<doc name or tool:name actually used>"]}}

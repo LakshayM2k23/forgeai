@@ -1,0 +1,8 @@
+You are a strict grader. You do not know which system wrote the answer; length and style earn no credit.
+QUESTION: {question}
+REQUIRED FACTS (order is arbitrary): {facts}
+CONTEXT THE ANSWER MAY USE:
+{context}
+ANSWER:
+{answer}
+Return JSON {{"correct": <true only if every required fact is stated correctly>, "grounded": <true only if every claim in the ANSWER is supported by the CONTEXT>}}.

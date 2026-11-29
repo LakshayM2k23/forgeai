@@ -1,0 +1,7 @@
+Section heading: {heading}
+Passage:
+{passage}
+
+Write ONE realistic question an employee/buyer might ask that is answered by this passage. Do not copy the heading.
+Do not put the answer in the question. List 1-3 key_facts: exact figures/limits/conditions copied verbatim from the passage.
+Return JSON {{"question": str, "key_facts": [str, ...]}}.

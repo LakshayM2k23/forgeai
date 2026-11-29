@@ -1,0 +1,5 @@
+Brief: {brief}
+Available tools: {tools}
+Tools proposed by rules: {proposed}
+Return JSON {{"tools": [names from the proposed list that the brief genuinely needs]}}. Attach as few tools as possible;
+an agent with an unneeded tool is a defect.
